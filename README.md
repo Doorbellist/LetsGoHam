@@ -4,6 +4,6 @@ Unity WebGL game build.
 
 ## GitHub Pages
 
-The current build uses Brotli-compressed `.br` files. GitHub Pages does not let this repository configure the `Content-Encoding: br` response header Unity expects, so this build needs to be re-exported from Unity with **Decompression Fallback** enabled before the Pages site can run reliably.
+The current build uses Brotli-compressed `.br` files. Unity's loader expects the host to send `Content-Encoding: br` for these files, and GitHub Pages doesn't let this repository configure that response header. In Unity 6, set **Compression Format** to **Disabled** in the Web Player Settings before building for GitHub Pages; a decompression-fallback option isn't required.
 
-After replacing the build files with that export, enable Pages in **Settings → Pages**, selecting the `main` branch and `/(root)`.
+Replace the build files with the new export, then enable Pages in **Settings → Pages**, selecting the `main` branch and `/(root)`.
